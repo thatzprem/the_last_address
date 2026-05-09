@@ -113,5 +113,3 @@ The adoption coordinator is downstream of caring. This builds the upstream.
 - **Annual remembrance day** — every November 4 (World Animal Welfare Day in India), the atlas freezes its current state and publishes a city-wide tribute.
 
 ---
-
-*Built solo. One hour. Bangalore, 2026.*
