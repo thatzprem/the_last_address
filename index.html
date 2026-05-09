@@ -347,6 +347,77 @@
     letter-spacing: 0.12em !important; text-transform: uppercase !important;
   }
   .leaflet-tooltip-top:before { border-top-color: var(--ink) !important; }
+
+  /* ── CIRCLE ────────────────────── */
+  .modal-circle { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .circle-title { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px; }
+  .circle-member { padding: 10px 0; border-bottom: 1px dashed rgba(42,39,34,0.2); }
+  .circle-member:last-child { border-bottom: none; }
+  .circle-member-name { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .circle-member-role { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-style: italic; color: var(--ink-soft); margin-top: 2px; }
+  .circle-member-contact { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; color: var(--ink-faint); margin-top: 4px; }
+
+  .join-circle-btn {
+    display: block; width: 100%; margin-top: 16px; padding: 12px;
+    background: var(--living); color: var(--paper); border: none;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; cursor: pointer; transition: background 0.2s;
+  }
+  .join-circle-btn:hover { background: var(--ink); }
+
+  .join-form { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .join-form input, .join-form select {
+    background: transparent; border: none; border-bottom: 1px solid var(--ink);
+    padding: 8px 0; font-family: 'Cormorant Garamond', serif; font-size: 16px;
+    font-style: italic; color: var(--ink); outline: none; width: 100%;
+  }
+  .join-form input::placeholder { color: var(--ink-faint); }
+  .join-form select { font-style: normal; background: var(--paper); }
+  .join-form select option { background: var(--paper); }
+  .join-form-submit {
+    background: var(--ink); color: var(--paper); border: none; padding: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; cursor: pointer; transition: background 0.2s;
+  }
+  .join-form-submit:hover { background: var(--living); }
+  .join-confirm { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: var(--living); padding: 12px 0; line-height: 1.5; }
+
+  /* ── REPORT BUTTON ────────────────────── */
+  .report-btn {
+    position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); z-index: 500;
+    background: var(--paper); border: 1px solid var(--rule); padding: 10px 22px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--ink); cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 4px 16px rgba(0,0,0,0.1); white-space: nowrap;
+  }
+  .report-btn:hover { background: var(--ink); color: var(--paper); }
+  .report-btn::before { content: '◉  '; color: var(--living); }
+
+  /* ── REPORT MODAL ────────────────────── */
+  .report-modal {
+    background: var(--paper); width: 480px; max-width: 90vw; max-height: 85vh;
+    overflow-y: auto; padding: 44px 48px 40px 48px; position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    animation: slideUp 0.4s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .report-modal::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--living); }
+  .report-form { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+  .report-form-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); }
+  .report-form input, .report-form textarea {
+    background: transparent; border: none; border-bottom: 1px solid var(--ink);
+    padding: 8px 0; font-family: 'Cormorant Garamond', serif; font-size: 17px;
+    font-style: italic; color: var(--ink); outline: none; width: 100%;
+  }
+  .report-form textarea { resize: none; height: 80px; }
+  .report-form input::placeholder, .report-form textarea::placeholder { color: var(--ink-faint); }
+  .report-submit {
+    margin-top: 6px; background: var(--living); color: var(--paper); border: none; padding: 12px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; cursor: pointer; transition: background 0.2s;
+  }
+  .report-submit:hover { background: var(--ink); }
+  .report-confirm-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 500; margin: 24px 0 12px 0; }
+  .report-confirm-body { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--ink-soft); line-height: 1.55; }
 </style>
 </head>
 <body>
@@ -368,7 +439,8 @@
         <span class="hint-chip" data-q="Who was the matriarch of Indiranagar?">matriarchs</span>
         <span class="hint-chip" data-q="Tell me about the dog who worked the night shift">night dogs</span>
         <span class="hint-chip" data-q="Are any dogs still alive?">still living</span>
-        <span class="hint-chip" data-q="Write a fresh memorial for Tara, in a tender tone">re-eulogize</span>
+        <span class="hint-chip" data-q="Who feeds dogs near Basavanagudi?">find a circle</span>
+        <span class="hint-chip" data-q="How do I join Bull's circle?">join a circle</span>
       </div>
     </div>
 
@@ -399,6 +471,7 @@
 
   <div class="map-wrap">
     <div id="map"></div>
+    <button class="report-btn" id="report-btn">I feed a dog here</button>
     <div class="powered-by">Agent: <span>Elastic Agent Builder</span></div>
     <div class="map-corner">
       <div><span>12.97°N · 77.59°E</span></div>
@@ -416,7 +489,38 @@
     <div class="modal-dates" id="modal-dates"></div>
     <dl class="modal-meta" id="modal-meta"></dl>
     <div class="modal-story" id="modal-story"></div>
+    <div class="modal-circle" id="modal-circle"></div>
     <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="report-backdrop">
+  <div class="report-modal">
+    <button class="modal-close" id="report-close">CLOSE ✕</button>
+    <div class="modal-eyebrow">Add a dog to the atlas</div>
+    <h2 class="modal-name" style="font-size: 38px; margin-bottom: 6px;">I feed a dog here.</h2>
+    <div class="modal-dates" style="margin-bottom: 0;">Every dog deserves a record.</div>
+    <div id="report-body">
+      <div class="report-form" id="report-form">
+        <div>
+          <div class="report-form-label">Dog's name or what you call them</div>
+          <input type="text" id="report-dogname" placeholder="Kodi, the black one near the gate…" />
+        </div>
+        <div>
+          <div class="report-form-label">Neighbourhood</div>
+          <input type="text" id="report-area" placeholder="Koramangala 4th Block, near the signal…" />
+        </div>
+        <div>
+          <div class="report-form-label">Something about them</div>
+          <textarea id="report-story" placeholder="She comes every morning at 7. Has a torn ear. Three others follow her…"></textarea>
+        </div>
+        <div>
+          <div class="report-form-label">How others in the circle can reach you</div>
+          <input type="text" id="report-contact" placeholder="WhatsApp number, email, or just your building name…" />
+        </div>
+        <button class="report-submit" id="report-submit">Add to the atlas</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -425,39 +529,65 @@
   // CONFIG — paste your Elastic Agent Builder endpoint + key here
   // ─────────────────────────────────────────────────────────
   const AGENT_CONFIG = {
-    // The chat endpoint Elastic Agent Builder gives you when you publish
-    // an agent. It looks like:
-    //   https://YOUR-DEPLOYMENT.kb.region.cloud.es.io/api/agent_builder/converse
-    endpoint: 'YOUR_AGENT_ENDPOINT_HERE',
-    apiKey:   'YOUR_API_KEY_HERE',
+    endpoint: 'http://13.126.64.63:8000/chat',
+    apiKey:   '',
     agentId:  'ghost_keeper'
   };
 
-  // Toggle this to true once your endpoint is live.
-  // Until then, the demo uses a local fallback so the UI still works.
-  const USE_LIVE_AGENT = false;
+  const USE_LIVE_AGENT = true;
 
   // ─────────────────────────────────────────────────────────
   // DATA — same 9 dogs, kept locally as the map source of truth
   // ─────────────────────────────────────────────────────────
   const dogs = [
     { name: "Tara", years: "2009 — 2018", area: "Indiranagar, 12th Main", coords: [12.9719, 77.6412], fedBy: "4 households", litters: "3", status: "ghost",
+      community: [
+        { name: "Chai shop, 12th Main", role: "kept her steel bowl for nine years", contact: "12th Main, near the school gate" },
+        { name: "Four households on the street", role: "evening rotation — each family one day", contact: "12th Main, Indiranagar" }
+      ],
       story: `Tara was the matriarch of 12th Main for nine years. She had three litters — most of her descendants still live within two hundred metres of where she was born. She would walk the schoolgirls to the bus stop every morning and back at three. The chai shop owner kept a steel bowl with her name scratched into it.\n<em>She is buried under the gulmohar tree at the end of the road. The bowl is still there.</em>` },
     { name: "Bruno", years: "2012 — 2020", area: "Koramangala, 5th Block", coords: [12.9352, 77.6245], fedBy: "Auntie Saraswati", litters: "—", status: "ghost",
+      community: [
+        { name: "Saraswati Auntie", role: "fed him every morning for eight years", contact: "5th Block junction, Koramangala" }
+      ],
       story: `Bruno was hit by an Ola near the Forum signal in 2020. He survived four days at CUPA before he didn't. Saraswati Auntie fed him for eight years from a green plastic bowl. After he died she kept feeding the spot for a month, in case he came back.\n<em>A new dog, smaller, browner, eats from the green bowl now. She calls him Bruno too.</em>` },
     { name: "Lakshmi", years: "2014 — 2023", area: "Jayanagar, 4th Block", coords: [12.9250, 77.5938], fedBy: "The vegetable vendors", litters: "5", status: "ghost",
+      community: [
+        { name: "The tomato seller", role: "first feed every morning, before the stall opened", contact: "4th Block market entrance, Jayanagar" },
+        { name: "Vegetable vendors' collective", role: "daily rotation across nine stalls", contact: "4th Block market, Jayanagar" }
+      ],
       story: `Lakshmi held court outside the Jayanagar 4th Block market for nine monsoons. The tomato seller fed her first thing every morning, before he opened. She was sterilised in 2017 — too late. By then she had five litters scattered across the block.\n<em>She died of old age, which is the rarest cause of death for a Bangalore stray.</em>` },
     { name: "Kalu", years: "2016 — 2021", area: "HSR Layout, Sector 2", coords: [12.9116, 77.6412], fedBy: "The night security guards", litters: "—", status: "ghost",
+      community: [
+        { name: "Night security team, Sector 2", role: "split their dinner with him every shift", contact: "Tower A/B/C security desk, HSR Sector 2" }
+      ],
       story: `Kalu worked the graveyard shift. He'd patrol Sector 2 with the security guards from 11pm to dawn — a real job, by his understanding of it. The guards split their dinner with him every night. When the apartment association tried to remove him in 2019, the guards threatened to quit. He stayed.\n<em>He died in his sleep on the BBMP bench outside Tower C, where he liked to watch the sunrise.</em>` },
     { name: "Mowgli", years: "2017 — 2019", area: "Whitefield, ITPL Main", coords: [12.9698, 77.7500], fedBy: "Tech workers, shift change", litters: "—", status: "ghost",
+      community: [
+        { name: "ITPL food court vendors", role: "informal feeders — 43 came to the candle-lighting", contact: "ITPL food court, Whitefield" },
+        { name: "Food truck collective", role: "still leave a plate out at 1am", contact: "ITPL Main Road trucks" }
+      ],
       story: `Mowgli was a puppy when the construction crews left. He grew up among the food trucks at ITPL, fed in fragments by people who never learned each other's names. He was poisoned in the winter of 2019. Forty-three people came to the candle-lighting at the food court.\n<em>The food trucks still leave a paper plate out at 1am, on the bench where he used to sleep.</em>` },
     { name: "Ganga", years: "2011 — 2019", area: "Malleshwaram, 8th Cross", coords: [13.0035, 77.5709], fedBy: "Mrs. Iyer (3rd floor)", litters: "2", status: "ghost",
+      community: [
+        { name: "Mrs. Iyer", role: "7:15am every morning for eight years — filter coffee upstairs, idli below", contact: "3rd floor, 8th Cross, Malleshwaram" }
+      ],
       story: `Ganga was deaf from birth. She learned to read shadows on the ground — she would feel Mrs. Iyer's footsteps from the staircase before anyone else. For eight years she met the 3rd floor at the gate at 7:15am sharp. Filter coffee for the human, idli for the dog.\n<em>Mrs. Iyer still comes down at 7:15. The gate still opens. Some habits outlive their reasons.</em>` },
     { name: "Biryani", years: "2018 — 2022", area: "Frazer Town, Mosque Road", coords: [12.9988, 77.6126], fedBy: "The kebab stalls", litters: "—", status: "ghost",
+      community: [
+        { name: "Mosque Road kebab stall collective", role: "rotating daily feed — each vendor one day of the week", contact: "Mosque Road stalls, Frazer Town" }
+      ],
       story: `Biryani was named for what he ate, which was everything. The kebab vendors of Mosque Road had a quiet truce: each stall fed him on a different day of the week. During Ramadan he gained four kilos. The vets at CUPA called him their most well-fed patient ever recorded.\n<em>He died of a heart attack. Everyone agreed it was the way he would have chosen.</em>` },
     { name: "Chinni", years: "2013 — 2024", area: "Basavanagudi, Bull Temple Road", coords: [12.9417, 77.5733], fedBy: "The temple priests", litters: "1", status: "ghost",
+      community: [
+        { name: "Bull Temple priests", role: "prasadam daily — three generations of care", contact: "Bull Temple, Bull Temple Road, Basavanagudi" }
+      ],
       story: `Chinni lived at the steps of the Bull Temple for eleven years. She was fed prasadam by three generations of priests and was widely considered to be holy by everyone except the BBMP. Her only litter, born in 2016, all survived.\n<em>The priests rang the temple bell forty-nine times when she passed.</em>` },
     { name: "Bull", years: "2016 — present", area: "Basavanagudi, Bull Temple Road", coords: [12.9420, 77.5740], fedBy: "The temple priests", litters: "—", status: "living",
+      community: [
+        { name: "Bull Temple priests", role: "sunrise & sunset feed, every day", contact: "Bull Temple, Bull Temple Road" },
+        { name: "Local schoolchildren", role: "biscuits between meals, eastern gate", contact: "near the eastern gate, Bull Temple Road" }
+      ],
       story: `Bull is Chinni's son. He is eight years old, weighs nineteen kilos, and refuses to leave the eastern gate of the temple. The priests feed him at sunrise and sunset. The schoolchildren feed him biscuits in between. He has been offered three apartment homes and declined all of them.\n<em>He is here. He is well. His territory is two hundred metres of road that his mother left him, and he intends to keep it.</em>` }
   ];
 
@@ -507,13 +637,76 @@
       <dt>Fed by</dt><dd>${dog.fedBy}</dd>
       ${dog.litters !== '—' ? `<dt>Litters</dt><dd>${dog.litters}</dd>` : ''}
     `;
+
+    // Render the community circle
+    const circleEl = document.getElementById('modal-circle');
+    const saved = getSavedMembers(dog.name);
+    const allMembers = [...(dog.community || []), ...saved];
+    if (allMembers.length) {
+      const title = isLiving ? 'The Circle — who cares for this dog' : 'The Circle — who remembered them';
+      const membersHtml = allMembers.map(m => `
+        <div class="circle-member">
+          <div class="circle-member-name">${m.name}</div>
+          <div class="circle-member-role">${m.role}</div>
+          <div class="circle-member-contact">${m.contact}</div>
+        </div>`).join('');
+      circleEl.innerHTML = `<div class="circle-title">${title}</div>${membersHtml}`;
+      if (isLiving) circleEl.innerHTML += `<button class="join-circle-btn" id="join-circle-btn" data-dog="${dog.name}">Join ${dog.name}'s circle</button>`;
+    } else {
+      circleEl.innerHTML = '';
+    }
+
     const footer = document.getElementById('modal-footer');
     footer.className = isLiving ? 'modal-footer living' : 'modal-footer';
     footer.textContent = isLiving ? '◉  Still here. Still home.' : `Remembered by ${dog.fedBy}`;
     backdrop.classList.add('active');
 
-    // Pan map to that dog
+    // Wire join button
+    const joinBtn = document.getElementById('join-circle-btn');
+    if (joinBtn) joinBtn.onclick = () => showJoinForm(dog, circleEl);
+
     map.setView(dog.coords, 14, { animate: true });
+  }
+
+  function getSavedMembers(dogName) {
+    try { return JSON.parse(localStorage.getItem('circle_' + dogName) || '[]'); } catch { return []; }
+  }
+
+  function showJoinForm(dog, circleEl) {
+    document.getElementById('join-circle-btn').outerHTML = `
+      <div class="join-form" id="join-form">
+        <input type="text" id="join-name" placeholder="Your name or how you're known here…" />
+        <select id="join-role">
+          <option value="">How do you help?</option>
+          <option>I feed them daily</option>
+          <option>I give water</option>
+          <option>I watch from my window</option>
+          <option>I take them to the vet</option>
+          <option>I'm a new feeder</option>
+        </select>
+        <input type="text" id="join-contact" placeholder="How others can reach you (optional)…" />
+        <button class="join-form-submit" id="join-submit">Add me to the circle</button>
+      </div>`;
+    document.getElementById('join-submit').onclick = () => {
+      const name = document.getElementById('join-name').value.trim();
+      const role = document.getElementById('join-role').value;
+      const contact = document.getElementById('join-contact').value.trim() || 'Contact via the atlas';
+      if (!name || !role) return;
+      const member = { name, role, contact };
+      const existing = getSavedMembers(dog.name);
+      localStorage.setItem('circle_' + dog.name, JSON.stringify([...existing, member]));
+      document.getElementById('join-form').outerHTML = `<div class="join-confirm">Your name has been added to ${dog.name}'s circle. The people who care for this dog will find you here.</div>`;
+      // Re-render circle members
+      const saved = getSavedMembers(dog.name);
+      const allMembers = [...(dog.community || []), ...saved];
+      const membersHtml = allMembers.map(m => `
+        <div class="circle-member">
+          <div class="circle-member-name">${m.name}</div>
+          <div class="circle-member-role">${m.role}</div>
+          <div class="circle-member-contact">${m.contact}</div>
+        </div>`).join('');
+      circleEl.querySelector('.circle-title').insertAdjacentHTML('afterend', membersHtml);
+    };
   }
 
   // ─────────────────────────────────────────────────────────
@@ -555,9 +748,7 @@
     const res = await fetch(AGENT_CONFIG.endpoint, {
       method: 'POST',
       headers: {
-        'Authorization': `ApiKey ${AGENT_CONFIG.apiKey}`,
-        'Content-Type':  'application/json',
-        'kbn-xsrf':      'true'
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
         agent_id: AGENT_CONFIG.agentId,
@@ -575,36 +766,46 @@
   }
 
   // Local fallback so the UI works before you wire the endpoint up.
-  // It mimics agent behaviour: keyword-search → return matches.
   async function localFallback(query) {
     await new Promise(r => setTimeout(r, 500));
     const q = query.toLowerCase();
 
-    // Detect compose intent
-    const isCompose = /write|compose|memorial|eulogy|fresh|new|tribute/i.test(q);
+    const isCompose   = /write|compose|memorial|eulogy|fresh|new|tribute/i.test(q);
+    const isCommunity = /who feeds|who care|circle|join|community|feeder|volunteer|help a dog|find.*circle/i.test(q);
 
-    // Naive search
+    // Community query — search across community members too
     const scored = dogs.map(d => {
-      const haystack = `${d.name} ${d.area} ${d.story} ${d.fedBy} ${d.status}`.toLowerCase();
+      const communityText = (d.community || []).map(m => `${m.name} ${m.role} ${m.contact}`).join(' ');
+      const haystack = `${d.name} ${d.area} ${d.story} ${d.fedBy} ${d.status} ${communityText}`.toLowerCase();
       let score = 0;
       const words = q.split(/\s+/).filter(w => w.length > 2);
       words.forEach(w => { if (haystack.includes(w)) score += 1; });
-      // Some hand-tuned synonym hits
       if (/matriarch|mother|elder/.test(q) && /matriarch|litter/.test(haystack)) score += 2;
       if (/night|dark|guard/.test(q) && /night|guard|graveyard/.test(haystack)) score += 3;
       if (/aliv|living|present|still/.test(q) && d.status === 'living') score += 5;
       if (/temple|holy|priest/.test(q) && /temple|priest/.test(haystack)) score += 3;
+      if (isCommunity && d.community?.length) score += 2;
+      if (/join|help/.test(q) && d.status === 'living') score += 4;
       return { d, score };
     }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+
+    let message = null;
+    if (isCommunity && scored.length) {
+      const top = scored[0].d;
+      const circleSize = (top.community?.length || 0) + getSavedMembers(top.name).length;
+      message = top.status === 'living'
+        ? `${top.name}'s circle has ${circleSize} people. Click their name to see who — and to join.`
+        : `${top.name} was remembered by ${circleSize} people. Their circle is part of the record.`;
+    }
 
     return {
       tools: isCompose
         ? [{ tool: 'find_dog', args: { query: q } }, { tool: 'compose_eulogy', args: { dog_name: scored[0]?.d.name } }]
-        : [{ tool: 'find_dog', args: { query: q } }],
+        : isCommunity
+          ? [{ tool: 'find_dog', args: { query: q, filter: 'community' } }]
+          : [{ tool: 'find_dog', args: { query: q } }],
       results: scored.map(x => x.d),
-      message: scored.length
-        ? null
-        : "The atlas has no record matching that. Try asking about a name, neighborhood, or feeling."
+      message: scored.length ? message : "The atlas has no record matching that. Try asking about a name, neighborhood, or feeling."
     };
   }
 
@@ -646,6 +847,77 @@
         if (dog) openModal(dog);
       };
     });
+  }
+
+  // ─────────────────────────────────────────────────────────
+  // REPORT — I feed a dog here
+  // ─────────────────────────────────────────────────────────
+  const reportBackdrop = document.getElementById('report-backdrop');
+  document.getElementById('report-btn').onclick = () => {
+    document.getElementById('report-body').innerHTML = `
+      <div class="report-form" id="report-form">
+        <div>
+          <div class="report-form-label">Dog's name or what you call them</div>
+          <input type="text" id="report-dogname" placeholder="Kodi, the black one near the gate…" />
+        </div>
+        <div>
+          <div class="report-form-label">Neighbourhood</div>
+          <input type="text" id="report-area" placeholder="Koramangala 4th Block, near the signal…" />
+        </div>
+        <div>
+          <div class="report-form-label">Something about them</div>
+          <textarea id="report-story" placeholder="She comes every morning at 7. Has a torn ear. Three others follow her…"></textarea>
+        </div>
+        <div>
+          <div class="report-form-label">How others in the circle can reach you</div>
+          <input type="text" id="report-contact" placeholder="WhatsApp number, email, or just your building name…" />
+        </div>
+        <button class="report-submit" id="report-submit">Add to the atlas</button>
+      </div>`;
+    reportBackdrop.classList.add('active');
+    document.getElementById('report-submit').onclick = submitReport;
+  };
+  document.getElementById('report-close').onclick = () => reportBackdrop.classList.remove('active');
+  reportBackdrop.onclick = e => { if (e.target === reportBackdrop) reportBackdrop.classList.remove('active'); };
+
+  function submitReport() {
+    const name    = document.getElementById('report-dogname').value.trim();
+    const area    = document.getElementById('report-area').value.trim();
+    const story   = document.getElementById('report-story').value.trim();
+    const contact = document.getElementById('report-contact').value.trim();
+    if (!name || !area) {
+      document.getElementById('report-dogname').focus();
+      return;
+    }
+
+    // Add dog to local data + map
+    const newDog = {
+      name, years: `${new Date().getFullYear()} — present`, area,
+      coords: [12.9655 + (Math.random() - 0.5) * 0.08, 77.6105 + (Math.random() - 0.5) * 0.08],
+      fedBy: contact || 'A community feeder', litters: '—', status: 'living',
+      community: [{ name: contact || 'Community feeder', role: 'registered feeder', contact: contact || 'Contact via the atlas' }],
+      story: story || `${name} lives in ${area}. A community feeder has claimed this dog's circle.`
+    };
+    dogs.push(newDog);
+    dogsByName[name.toLowerCase()] = newDog;
+
+    const icon = L.divIcon({
+      className: '',
+      html: `<div class="living-marker" data-name="${name}"></div>`,
+      iconSize: [14, 14], iconAnchor: [7, 7]
+    });
+    const marker = L.marker(newDog.coords, { icon }).addTo(map);
+    marker.bindTooltip(name, { offset: [0, -8], direction: 'top' });
+    marker.on('click', () => openModal(newDog));
+    markersByName[name.toLowerCase()] = marker;
+
+    // Update stats
+    const livingCount = dogs.filter(d => d.status === 'living').length;
+    document.querySelector('.stats .stat-num[style]').textContent = livingCount;
+
+    document.getElementById('report-body').innerHTML = `
+      <div class="report-confirm-title">${name} is on the map.</div>
+      <div class="report-confirm-body">Their marker is now part of the atlas. Others who feed dogs nearby will find them here. The circle begins with you.</div>`;
   }
 </script>
 
